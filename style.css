@@ -1,0 +1,193 @@
+/* VARIABEL WARNA - Mahasiswa cukup ganti di sini */
+:root {
+    --primary-color: #FF69B4;    /* Pink */
+    --secondary-color: #87CEEB;  /* Biru Muda */
+    --accent-color: #000080;     /* Navy */
+    --bg-main: #FFFACD;          /* Kuning Lemon */
+    --bg-card: #FFFAF0;          /* Putih Tulang */
+    --text-main: #222222;        /* Hitam */
+    --text-sec: #666666;         /* Gray */
+    --white: #ffffff;
+}
+
+/* RESET DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-main);
+    background-color: var(--bg-main);
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--white);
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--text-main);
+    padding: 5px 15px;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: var(--primary-color);
+}
+
+/* HERO SECTION */
+.hero-section {
+    padding: 120px 0 60px;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-text { flex: 1; }
+.hero-image { flex: 1; text-align: center; }
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.tagline {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+h1 { font-size: 3rem; color: var(--primary-color); }
+
+/* TOMBOL */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 20px;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary { background: var(--primary-color); color: var(--white); }
+.btn-secondary { background: var(--secondary-color); color: var(--white); }
+.btn:hover { opacity: 0.8; transform: translateY(-3px); }
+
+/* SECTION UMUM */
+.section { padding: 80px 0; }
+.bg-light { background-color: var(--bg-card); }
+.section-title { text-align: center; margin-bottom: 10px; color: var(--accent-color); }
+.section-desc { text-align: center; margin-bottom: 40px; color: var(--text-sec); }
+
+/* GRID & CARDS */
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+
+.card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover { transform: translateY(-10px); }
+
+/* SOLUSI */
+.solusi-container { display: flex; gap: 40px; align-items: center; }
+.solusi-content { flex: 1; }
+.solusi-images { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.img-rounded { width: 100%; border-radius: 10px; object-fit: cover; }
+
+/* TIM */
+.grid-tim {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.card-tim img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+/* FOOTER */
+.footer {
+    background: var(--accent-color);
+    color: var(--white);
+    padding: 40px 0;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+.menu-toggle { display: none; cursor: pointer; }
+.menu-toggle span {
+    display: block; width: 25px; height: 3px; 
+    background: var(--text-main); margin: 5px;
+}
+
+@media (max-width: 768px) {
+    .hero-container, .solusi-container { flex-direction: column; text-align: center; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px; right: 0; background: var(--white);
+        width: 100%; text-align: center; box-shadow: 0 5px 5px rgba(0,0,0,0.1);
+    }
+    .nav-links.active { display: flex; }
+    .menu-toggle { display: block; }
+}

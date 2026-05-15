@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS GoKidz - Belajar Jadi Seru</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Tambahan CSS khusus untuk layout LMS */
+        body { background-color: var(--white); }
+        
+        .lms-wrapper {
+            display: flex;
+            margin-top: 70px; /* Menyesuaikan tinggi navbar */
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar Navigasi Materi */
+        .lms-sidebar {
+            width: 300px;
+            background-color: var(--bg-card);
+            border-right: 1px solid #ddd;
+            padding: 20px;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .lms-sidebar h2 { font-size: 1.2rem; color: var(--primary-color); margin-bottom: 20px; }
+        .sidebar-menu { list-style: none; }
+        .menu-item { margin-bottom: 15px; }
+        .menu-item h3 { font-size: 1rem; color: var(--accent-color); margin-bottom: 8px; border-bottom: 2px solid var(--bg-main); }
+        .submenu { list-style: none; padding-left: 10px; }
+        .submenu li { margin-bottom: 5px; }
+        .submenu a { 
+            text-decoration: none; 
+            color: var(--text-sec); 
+            font-size: 0.9rem; 
+            transition: 0.3s;
+        }
+        .submenu a:hover { color: var(--primary-color); padding-left: 5px; }
+
+        /* Area Konten Utama */
+        .lms-content {
+            flex: 1;
+            margin-left: 300px; /* Jarak agar tidak tertutup sidebar */
+            padding: 40px;
+            max-width: 900px;
+        }
+
+        .materi-section { display: none; animation: fadeIn 0.5s ease; }
+        .materi-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-top: 20px;
+        }
+
+        .badge-level {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .aktivitas-box {
+            background: var(--bg-main);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* Responsif untuk Mobile */
+        @media (max-width: 768px) {
+            .lms-wrapper { flex-direction: column; }
+            .lms-sidebar { width: 100%; position: relative; height: auto; border-right: none; border-bottom: 1px solid #ddd; }
+            .lms-content { margin-left: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">GoKidz</a>
+            <a href="index.html" class="btn btn-secondary" style="margin:0; padding: 5px 15px; font-size: 0.8rem;">Keluar Keluar</a>
+        </div>
+    </nav>
+
+    <div class="lms-wrapper">
+        <aside class="lms-sidebar">
+            <h2>Materi Belajar</h2>
+            <div class="sidebar-menu">
+                
+                <div class="menu-item">
+                    <h3>BAB 1: Membaca</h3>
+                    <ul class="submenu">
+                        <li><a href="#" onclick="showSection('bab1a')">A. Hutan Huruf</a></li>
+                        <li><a href="#" onclick="showSection('bab1b')">B. Desa Suku Kata</a></li>
+                        <li><a href="#" onclick="showSection('bab1c')">C. Rumah Kata</a></li>
+                    </ul>
+                </div>
+
+                <div class="menu-item">
+                    <h3>BAB 2: Berhitung</h3>
+                    <ul class="submenu">
+                        <li><a href="#" onclick="showSection('bab2a')">A. Taman Angka</a></li>
+                        <li><a href="#" onclick="showSection('bab2b')">B. Kebun Penjumlahan</a></li>
+                        <li><a href="#" onclick="showSection('bab2c')">C. Dunia Pengurangan</a></li>
+                    </ul>
+                </div>
+
+                <div class="menu-item">
+                    <h3>BAB 3 & 4</h3>
+                    <ul class="submenu">
+                        <li><a href="#" onclick="showSection('bab3')">Game Edukasi</a></li>
+                        <li><a href="#" onclick="showSection('bab4')">Reward & Level</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </aside>
+
+        <main class="lms-content">
+            
+            <section id="bab1a" class="materi-section active">
+                <span class="badge-level">Level: Pemula</span>
+                <h1>Hutan Huruf</h1>
+                <div class="content-card">
+                    <p>Mengenal huruf A sampai Z menggunakan gambar, warna menarik, dan audio pelafalan[cite: 5, 7].</p>
+                    <img src="https://i.ibb.co.com/rGSy8kS7/alfabet.jpg" alt="Alfabet" class="img-rounded" style="margin: 20px 0;">
+                    <h3>Materi yang Dipelajari:</h3>
+                    <ul>
+                        <li>Mengenal huruf A–Z [cite: 9]</li>
+                        <li>Huruf vokal dan konsonan [cite: 10]</li>
+                        <li>Mencocokkan huruf dengan gambar [cite: 12]</li>
+                    </ul>
+                    <div class="aktivitas-box">
+                        <strong>Contoh Aktivitas:</strong><br>
+                        A = Ayam, B = Bola, C = Ceri, D = Domba [cite: 17]
+                    </div>
+                </div>
+            </section>
+
+            <section id="bab1b" class="materi-section">
+                <span class="badge-level">Level: Menengah</span>
+                <h1>Desa Suku Kata</h1>
+                <div class="content-card">
+                    <p>Membaca suku kata sederhana dengan metode visual dan audio[cite: 26, 28].</p>
+                    <h3>Contoh Suku Kata:</h3>
+                    <p style="font-size: 1.5rem; font-weight: bold; color: var(--primary-color);">BA - BI - BU - BE - BO [cite: 36]</p>
+                    <div class="aktivitas-box">
+                        <strong>Latihan Gabung Kata:</strong><br>
+                        BU + KU = BUKU [cite: 39]<br>
+                        BA + JU = BAJU [cite: 39]
+                    </div>
+                </div>
+            </section>
+
+            <section id="bab2a" class="materi-section">
+                <span class="badge-level">Level: Pemula</span>
+                <h1>Taman Angka</h1>
+                <div class="content-card">
+                    <p>Belajar mengenal angka dan menghitung jumlah benda[cite: 70, 72].</p>
+                    <img src="https://i.ibb.co.com/V0GfKhgF/materi-angka.jpg" alt="Angka" class="img-rounded">
+                    <h3>Aktivitas:</h3>
+                    <ul>
+                        <li>Menghitung benda (Contoh: 🍎🍎🍎 = 3 apel) [cite: 81]</li>
+                        <li>Mengurutkan angka 1-20 [cite: 74, 77]</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="bab2b" class="materi-section">
+                <span class="badge-level">Level: Menengah</span>
+                <h1>Kebun Penjumlahan</h1>
+                <div class="content-card">
+                    <p>Memahami konsep penjumlahan sederhana melalui gambar[cite: 88, 90].</p>
+                    <div class="aktivitas-box">
+                        <strong>Soal Cerita:</strong><br>
+                        Ani memiliki 2 apel. Ibu memberi 1 apel lagi. Berapa jumlah apel Ani? [cite: 101]<br>
+                        <strong>Jawaban:</strong> 3 apel [cite: 102]
+                    </div>
+                </div>
+            </section>
+
+            <section id="bab3" class="materi-section">
+                <h1>Belajar Sambil Bermain</h1>
+                <div class="content-card">
+                    <p>Mini game edukatif untuk melatih daya ingat dan konsentrasi[cite: 126, 137, 139].</p>
+                    <ul class="grid-3" style="list-style: none; padding: 0;">
+                        <li class="card">Tebak Huruf</li>
+                        <li class="card">Menyusun Kata</li>
+                        <li class="card">Hitung Benda</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="bab4" class="materi-section">
+                <h1>Reward & Pencapaian</h1>
+                <div class="content-card">
+                    <p>Sistem penghargaan untuk meningkatkan semangat belajar anak[cite: 153, 161].</p>
+                    <ul>
+                        <li><strong>Bintang:</strong> Didapat setelah belajar [cite: 156]</li>
+                        <li><strong>Koin:</strong> Dikumpulkan dari setiap sesi [cite: 157]</li>
+                        <li><strong>Badge:</strong> Penghargaan khusus [cite: 159]</li>
+                    </ul>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Fungsi sederhana untuk berpindah materi (LMS Logic)
+        function showSection(sectionId) {
+            // Sembunyikan semua section
+            const sections = document.querySelectorAll('.materi-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // Tampilkan section yang dipilih
+            const target = document.getElementById(sectionId);
+            target.classList.add('active');
+
+            // Scroll ke atas konten
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</body>
+</html>
